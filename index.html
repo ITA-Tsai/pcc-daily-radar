@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="政府電子採購網每日勞務類委辦計畫晨報：農村水保署、林業保育署、農田水利署、水利署與其他單位，依 AI／水土保持／水利工程／環境相關性排序，每筆附公告連結。" />
+<link rel="icon" href="data:," />
+<title>每日委辦計畫雷達｜政府採購網公開評選案件速覽</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet" />
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#f7f5ef; --surface:#fffdf8; --text:#1c2733; --dim:#5f6a75; --border:#ddd6c4;
+  --accent:#14304d; --on-accent:#fff; --red:#c0392b; --amber:#b7791f; --teal:#1e7a6b;
+  --track:#e9e2d0;
+}
+@media (prefers-color-scheme:dark){
+  :root{ --bg:#10161d; --surface:#18212b; --text:#eef2f5; --dim:#9aa7b4; --border:#2c3a47;
+    --accent:#7fb2dd; --on-accent:#0d1b29; --red:#e5735f; --amber:#d9a441; --teal:#3cb39e; --track:#243140; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans TC",system-ui,sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button,select,input:not([type="checkbox"]){min-height:2.25rem;font:inherit}
+a{color:inherit}
+main{max-width:64rem;margin:0 auto;padding:1.5rem 1rem 4rem}
+.kicker{color:var(--dim);font-size:.9rem;margin:0}
+h1{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(1.7rem,5vw,2.2rem);line-height:1.25;margin:.5rem 0 0}
+.sub{color:var(--dim);font-size:.9rem;margin:.35rem 0 0}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:.75rem;margin-top:1.5rem}
+@media(min-width:640px){.cards{grid-template-columns:repeat(4,1fr)}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:1rem;padding:1rem}
+.card .lab{color:var(--dim);font-size:.88rem;margin:0}
+.card .val{font-family:"Noto Serif TC",serif;font-weight:900;font-size:1.85rem;margin:.2rem 0 0}
+.card .val.red{color:var(--red)}
+.card .note{color:var(--dim);font-size:.88rem;margin:.2rem 0 0}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:1rem;padding:1.25rem;margin-top:1.5rem}
+.panel h2{font-family:"Noto Serif TC",serif;font-size:1.3rem;margin:0}
+.panel ul{margin:.75rem 0 0;padding-left:1.25rem;line-height:1.75;font-size:.97rem}
+.panel h3{margin:1rem 0 0;font-size:1rem}
+.top5{margin:.5rem 0 0;padding:0;list-style:none;line-height:1.7;font-size:.97rem}
+.top5 .n{color:var(--dim);margin-right:.4rem}
+.top5 a,.case a{font-weight:700;text-decoration:underline;text-decoration-color:var(--amber);text-decoration-thickness:2px;text-underline-offset:3px}
+.top5 .meta{color:var(--dim)}
+.charts{display:grid;gap:1rem;margin-top:1.5rem}
+@media(min-width:768px){.charts{grid-template-columns:1fr 1fr}}
+.chart{background:var(--surface);border:1px solid var(--border);border-radius:1rem;padding:1rem}
+.chart h3{margin:0 0 .8rem;font-size:1rem}
+.chart .fn{color:var(--dim);font-size:.82rem;margin:.6rem 0 0}
+.bar-row{display:grid;grid-template-columns:6.2rem 1fr 4.6rem;align-items:center;gap:.5rem;margin:.45rem 0;font-size:.85rem}
+.bar-row .bl{text-align:right;color:var(--dim);line-height:1.25}
+.bar-track{background:var(--track);border-radius:.35rem;height:1.15rem;overflow:hidden}
+.bar-fill{height:100%;border-radius:.35rem;min-width:2px}
+.bar-row .bv{font-weight:700;font-variant-numeric:tabular-nums}
+.filters{background:var(--surface);border:1px solid var(--border);border-radius:1rem;padding:1rem;margin-top:2rem}
+.frow{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.frow input[type="search"]{flex:1 1 11rem;min-width:0;padding:.45rem .75rem;border:1px solid var(--border);border-radius:.6rem;background:var(--bg);color:var(--text)}
+.frow select{padding:.45rem .5rem;border:1px solid var(--border);border-radius:.6rem;background:var(--bg);color:var(--text)}
+.check{display:flex;align-items:center;gap:.5rem;border:1px solid var(--border);border-radius:.6rem;padding:.45rem .75rem;min-height:2.25rem;cursor:pointer}
+.check input{width:1.1rem;height:1.1rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
+.chip{border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:999px;padding:.35rem .8rem;font-size:.88rem;font-weight:500;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.showing{color:var(--dim);font-size:.88rem;margin:.6rem 0 0}
+.group{margin-top:2.5rem}
+.ghead{display:flex;flex-wrap:wrap;align-items:baseline;gap:.35rem .75rem;border-bottom:2px solid var(--accent);padding-bottom:.5rem}
+.ghead .num{font-family:"Noto Serif TC",serif;font-weight:900;font-size:1.5rem;color:var(--accent)}
+.ghead h2{font-family:"Noto Serif TC",serif;font-size:1.45rem;margin:0}
+.ghead .gmeta{color:var(--dim);font-size:.88rem}
+.tier{margin-top:1.25rem}
+.tier h3{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:0;font-size:1.02rem}
+.swatch{width:.8rem;height:.8rem;border-radius:.2rem;display:inline-block}
+.tier .tmeta{color:var(--dim);font-size:.88rem;font-weight:400}
+ol.cases{list-style:none;margin:.75rem 0 0;padding:0;background:var(--surface);border:1px solid var(--border);border-radius:1rem;overflow:hidden}
+.case{display:flex;gap:.75rem;padding:.8rem 1rem;border-top:1px solid var(--border)}
+.case:first-child{border-top:0}
+.case .idx{width:1.75rem;flex-shrink:0;text-align:right;padding-top:.1rem;font-family:"Noto Serif TC",serif;font-weight:700;color:var(--dim)}
+.case .body{min-width:0;flex:1}
+.case .name{line-height:1.45}
+.badge{background:var(--amber);color:#fff;border-radius:.3rem;padding:.08rem .4rem;font-size:.72rem;font-weight:700;margin-left:.5rem;white-space:nowrap;vertical-align:.12rem}
+.case .org{color:var(--dim);font-size:.88rem;margin:.3rem 0 0;line-height:1.5;overflow-wrap:anywhere}
+.case .facts{display:flex;flex-wrap:wrap;gap:.25rem .9rem;font-size:.9rem;margin:.3rem 0 0}
+.case .urgent{color:var(--red);font-weight:700}
+.case .budget{font-weight:500}
+.expand{width:100%;margin-top:.75rem;border:1px dashed var(--border);background:var(--surface);color:var(--text);border-radius:.8rem;padding:.8rem 1rem;font-weight:500;cursor:pointer}
+.collapse{margin-top:.5rem;background:none;border:0;color:var(--accent);font-weight:500;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:.4rem 0}
+.empty{text-align:center;color:var(--dim);margin-top:2.5rem}
+footer{margin-top:3rem;border-top:1px solid var(--border);padding-top:1rem;color:var(--dim);font-size:.88rem;line-height:1.7}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="kicker">政府電子採購網・勞務類委辦計畫（經公開評選或公開徵求／公開取得企劃書，排除監造、設計、清潔、保全、租賃）</p>
+    <h1>每日委辦計畫雷達｜政府採購網公開評選案件速覽</h1>
+    <p class="sub">115/12/29 公告晨報・每天早上 6:00 更新當天公告；點案名可連到採購網該案公告頁。</p>
+  </header>
+
+  <section class="cards" aria-label="摘要數字" id="cards"></section>
+
+  <section class="panel" aria-label="專業分析">
+    <h2>今日分析</h2>
+    <ul id="analysis"></ul>
+    <h3>預算最高五案</h3>
+    <ol class="top5" id="top5"></ol>
+  </section>
+
+  <section class="charts" aria-label="圖表" id="charts"></section>
+
+  <section class="filters" aria-label="篩選搜尋">
+    <div class="frow">
+      <input type="search" id="q" aria-label="搜尋案名、機關或案號" placeholder="搜尋案名／機關／案號" />
+      <select id="way" aria-label="招標方式">
+        <option value="all">全部方式</option>
+        <option value="limit">公開評選／徵求</option>
+        <option value="quote">公開取得企劃書</option>
+      </select>
+      <label class="check"><input type="checkbox" id="urgent" />只看 7 天內截標</label>
+    </div>
+    <div class="chips" id="groupChips" role="group" aria-label="依單位分組篩選"></div>
+    <div class="chips" id="tierChips" role="group" aria-label="依相關性篩選"></div>
+    <p class="showing" id="showing" role="status"></p>
+  </section>
+
+  <div id="list"></div>
+
+  <footer>資料來源：政府電子採購網（web.pcc.gov.tw）115/12/29 招標公告，勞務類、經公開評選或公開徵求之限制性招標及公開取得報價單或企劃書，排除案名含監造、設計、清潔、保全、租賃者。預算與截標以公告頁為準。</footer>
+</main>
+
+<script>
+// [group, tier, org, tenderId, name, way, deadline(ROC), budget, corrected, url]
+var CASES = [[1,null,"農業部農村發展及水土保持署","1151228103B","116年農村發展與水土保持出版品計畫","limit","116/01/11",8450000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE0MDU="],[2,null,"農業部林業及自然保育署南投分署","116407C13","116年丹大生態體驗基地及接駁服務委託營運計畫","limit","116/01/11",3280000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDA5NTg="],[3,null,"農業部農田水利署","IL11502B02","116年度農田水利署宜蘭管理處農田水利設施監視系統採購案","limit","116/01/05",4590000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE1ODk="],[4,null,"經濟部水利署水利規劃分署","115619","116年度報告書等印刷品印製","quote","116/01/04",855010,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE2MDY="],[4,null,"經濟部水利署臺北水源特定區管理分署","116A02","新店溪青潭水質水量保護區-水源保育與回饋業務服務計畫(116~117年)(1/2)","limit","116/01/11",4000000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE0MzU="],[4,null,"經濟部水利署北區水資源分署","115C85","116～117年寶山第二水庫環境教育設施場所經營推廣(1/2)","limit","116/01/12",3150000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE0NzI="],[5,"ai","高雄市政府資訊處","116010","「2027智慧城市論壇暨國際交流」委外服務案","limit","116/01/08",8900000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE2Mjk="],[5,"ai","勞動部勞動力發展署","wda1150177","AI業務推動陪跑輔導暨專業顧問諮詢服務案","limit","116/01/08",8063907,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE0NDk="],[5,"ai","國營臺灣鐵路股份有限公司","L0215P2141T","票務系統智能再造計畫監督審驗及專案管理服務案","limit","116/01/12",64225702,1,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0MTkwMTU="],[5,"soil","桃園市政府水務局","1151227-J2","116年桃園市水土保持計畫e化管理系統委託資訊服務案","limit","116/01/08",7420000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE3NDk="],[5,"water","桃園市政府水務局","1151228-D1","116年度桃園市雨水下水道維護管理績效整合專業服務","quote","116/01/04",1499000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDA3NzE="],[5,"water","外交部","MOFA115216CS","116年度外交部北投新檔案大樓空調、機電、消防、給排水等相關設備維護管理委外案","quote","116/01/04",1459807,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE0NzU="],[5,"water","臺中市政府水利局","11512280326","116年烏日區新長壽段107地號綠美化維護管理（開口契約）","quote","116/01/04",862000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE3MTI="],[5,"water","臺中市政府水利局","11512280330","「福田水資源回收中心停車場之水溝蓋修繕」採購案","quote","116/01/04",378462,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE3NDU="],[5,"water","臺北市政府工務局水利工程處","116069","迪化抽水站10號抽水機引擎聯軸器檢修案","quote","116/01/05",443000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDA5NDE="],[5,"water","經濟部產業園區管理局臺中分局","201-116SEV-07","116年經濟部大甲幼獅產業園區污水處理廠實驗室精密儀器維護保養採購案","quote","116/01/05",372750,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDA0OTc="],[5,"water","經濟部產業園區管理局臺中分局","201-116SEV-08","116年經濟部大甲幼獅產業園區污水處理廠實驗室設備維護保養","quote","116/01/05",272332,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDA0NzU="],[5,"water","台灣自來水股份有限公司","115TWC04","自動化水力分析及相關應用研究","limit","116/01/11",7000000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDAwODc="],[5,"water","台灣自來水股份有限公司第一區管理處","115230","116年一區處單軌刮泥機維修單價採購","quote","116/01/12",649635,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDEzMTc="],[5,"water","嘉義市政府","115278","嘉義市水資源回收中心代操作營運(116年至119年)","limit","116/01/19",157756000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzEzNjM3OTM="],[5,"water","臺中市政府水利局","11512240324","臺中市新光水資源回收中心委託代操作維護管理工作","limit","116/01/20",30225377,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDA3NDc="],[5,"env","法務部矯正署花蓮監獄","HLP115-1207","116年度收容人廚餘清運勞務採購案","quote","116/01/04",631450,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE3MDQ="],[5,"env","嘉義市政府環境保護局","11512119","116年度環保人員歲末慰勞餐會88桌","quote","116/01/04",528000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE2OTk="],[5,"env","臺北市立士林高級商業職業學校","116C02","116年校園環境整理綠美化採購案","quote","116/01/04",403788,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE3OTQ="],[5,"env","苗栗縣三義鄉公所","1150D0007332","116年度公路公共運輸永續及交通平權計畫—三義鄉幸褔巴士委託專業服務案","limit","116/01/05",5901297,1,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDAyODY="],[5,"env","彰化縣社頭鄉公所","11578","116年度高速鐵路彰化車站特定區公共設施維護管理計畫(環境整理)開口契約","quote","116/01/05",1030000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE1NzM="],[5,"env","臺南市政府環境保護局","11531222","116年臺南市政府環境保護局特約醫師從事勞工健康臨廠（場）服務","quote","116/01/05",864000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDExOTk="],[5,"env","臺灣菸酒股份有限公司桃園酒廠","115-0310-1-054","116年度一般事業廢棄物(約55公噸)委外清理作業案","quote","116/01/06",866250,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDA1NTA="],[5,"env","彰化縣環境保護局","1150082658","116年水污費徵收查核暨畜牧廢水氨氮回收推動計畫","limit","116/01/07",14070000,1,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0MzUxMzI="],[5,"env","彰化縣環境保護局","1150083912","116年彰化縣破碎機、挖土機操作及板車委託計畫(開口契約)","quote","116/01/07",1489000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE1NjI="],[5,"env","海洋委員會海洋保育署","116-C-34","夾克型非充氣式救生衣去化回收再利用及處理","quote","116/01/07",585000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE0Mjg="],[5,"env","臺北市內湖區康寧國民小學","11602","116年度校園安全環境改善設施專案監視系統維護及保養委外採購","quote","116/01/07",396000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDEzMDc="],[5,"env","臺中市政府都市發展局","11512282007","116年度建築物無障礙設施檢查暨生活環境推動計畫專業委託服務案","limit","116/01/08",4050000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDExMjk="],[5,"env","新竹市環境保護局","11504149","116年新竹市智慧公廁推動計畫","limit","116/01/08",3200000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE1MTE="],[5,"env","連江縣環境資源局","116EEIS0101","116年度連江縣環境教育綜合補助計畫","limit","116/01/08",3153000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE0NTE="],[5,"env","國家環境研究院","116FA024","116-117年環境專業訓練優化計畫—AI智慧評量與跨域培力","limit","116/01/11",9000000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDA3MDg="],[5,"env","臺北市政府工務局","1160101S0011","116年度「臺北市低碳家園建構及推動環境教育計畫」","limit","116/01/11",6000000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE1MDI="],[5,"env","臺北市政府產業發展局","1164018","116年度「臺北市中小企業永續輔導服務計畫」委託服務案","limit","116/01/11",4900000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDA2NjI="],[5,"env","台灣電力股份有限公司","0611500029","環境會計管理系統改版建置","limit","116/01/11",4000000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDA0MDI="],[5,"env","臺中市政府環境保護局","P1151228120","116年臺中市推動聯合國永續發展目標(SDGs)計畫","limit","116/01/11",3850000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE2NTY="],[5,"env","桃園市大園區公所","1152601","大園區116年度里鄰長聯誼及區里業務基層人員民政業務研討暨政令宣導與環境教育活動","limit","116/01/11",3321600,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDA4MzI="],[5,"env","內政部國家公園署墾丁國家公園管理處","486-115-01-882","「116年墾丁珊瑚礁生態保育月高雄及臺北地區海洋保育推廣活動」案","limit","116/01/11",2700000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDAyNzU="],[5,"env","國立海洋生物博物館","NMM115077","116年度空調冰水機保養案","quote","116/01/11",453285,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE0Nzk="],[5,"env","經濟部商業發展署","D116502","116年度「友善商圈環境及國際服務計畫」","limit","116/01/12",400000000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzEzNzk0MTE="],[5,"env","嘉義縣環境保護局","116CY37","116年度嘉義縣應回收處理業稽查管制暨廚餘回收工作計畫","limit","116/01/12",10800000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0MzAwNjA="],[5,"env","雲林縣環境保護局","116-020","116年度雲林縣離島式基礎產業園區揮發性有機物及有害空氣污染物查核計畫","limit","116/01/12",9000000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDEwNTI="],[5,"env","雲林縣環境保護局","116-022","116年雲林縣畜牧業管理暨資源化評估計畫","limit","116/01/12",8441000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDEyMTU="],[5,"env","嘉義縣環境保護局","116CY41","嘉義縣竹崎鄉奮起湖礫間接觸曝氣氧化處理設施功能提升計畫","limit","116/01/12",7800000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE1OTc="],[5,"env","內政部國家公園署太魯閣國家公園管理處","1169020","氣候變遷下太魯閣兩棲類的生存：溫度生理與微生物群系的脆弱性評估","limit","116/01/12",3300000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE3Mjk="],[5,"env","新北市政府經濟發展局","116-A-05","116年度新北市產業淨零調適碳盤查輔導計畫案","limit","116/01/12",2500000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0Mzc1ODc="],[5,"env","南投縣政府","116-06-06-005","南投縣永續旅遊目的地國際驗證計畫","limit","116/01/13",1920000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDA4MjU="],[5,"env","國立臺東大學","115TU-DL03","國立臺東大學棒球場興建開發環境影響評估變更作業委託技術服務","limit","116/01/13",1134000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDEwNDE="],[5,"env","新竹市環境保護局","11504148","116年度新竹市破碎機委託代操作巨大垃圾破碎篩分及清運計畫","limit","116/01/15",6740000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE1MDg="],[5,"env","環境部","116AA016","家戶室內空氣品質防制成效研析及防護推動計畫","limit","116/01/15",6000000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDA4NTU="],[5,"env","衛生福利部","M1601233","116年度「健康照護永續實踐共築計畫」","limit","116/01/19",25000000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0MjYxNTE="],[5,"env","臺南市政府環境保護局","11531217","116年度臺南市固定源有害空氣污染物管制暨許可比對系統計畫","limit","116/01/21",19870000,1,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0Mjg5MjQ="],[5,"env","環境部資源循環署","116CB008","116年關鍵金屬資源循環路徑建構及整合管理計畫","limit","116/01/27",23669000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE2MjI="],[5,"other","桃園市立中興國民中學","1151202","116學年度九年級戶外教育","limit","116/01/04",3889440,1,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0MzY1NDM="],[5,"other","桃園市政府經濟發展局","115A22","116年度檔案委外作業勞務採購案（開口合約）","limit","116/01/04",2900000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE2MzU="],[5,"other","桃園大眾捷運股份有限公司","1A16T540001","中央監控系統(SCADA)設備維護工作(開口契約)","quote","116/01/04",1494999,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE3Mzk="],[5,"other","中央選舉委員會","1151222","116年度選務作業管理系統服務案","quote","116/01/04",1490000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE4MTU="],[5,"other","高雄市立陽明國民中學","11520","116年陽明國中日本參訪教育旅行","quote","116/01/04",1490000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDExMTA="],[5,"other","中央選舉委員會","1151217","全國性公民投票暨公職人員罷免案電子連署系統維護案","quote","116/01/04",1490000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDEwNDI="],[5,"other","南投縣青年發展所","1161008005G","「116年度青投意合．青年公共參與實踐計畫」委託專業服務案","quote","116/01/04",1470000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0MzkzNjk="],[5,"other","屏東縣政府","B093-1151228-1B","2027屏東文學獎徵選暨推廣委託服務案","quote","116/01/04",1450000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDEyMjM="],[5,"other","屏東縣政府","C1151228-1","116年屏東縣廢漁網回收再利用計畫","quote","116/01/04",1450000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDA3OTc="],[5,"other","國家圖書館","116-B-011","116年國家圖書館特藏文獻建檔作業專案","quote","116/01/04",1350000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0Mzg3MzU="],[5,"other","有限責任國立關山高級工商職業學校員生消費合作社","115019","115學年度第二學期委外辦理學校午餐","quote","116/01/04",1302000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDA3MzY="],[5,"other","外交部","MOFA115228CE","友邦元首訪臺軍禮歡迎儀式音響設備裝置及播放勞務委外案","quote","116/01/04",1232000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE2NDY="],[5,"other","交通部公路局北區公路新建工程分局","115-195","台66線6K+500-9K+100段平交路口高架化改善工程通車典禮","quote","116/01/04",1202586,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDAyMDQ="],[5,"other","苗栗縣通霄鎮公所","park11601","虎頭山公園周邊設施申請建照及使照委託專業服務案","quote","116/01/04",1200000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE1MTI="],[5,"other","新北市林口區頭湖國民小學","115-020","新北市林口區頭湖國民小學116年度庶務性工作委外採購","quote","116/01/04",1199988,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE3NDE="],[5,"other","嘉義市興安國民小學","11520","115學年度興安國小國際交流勞務採購","quote","116/01/04",1160000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDEyMzc="],[5,"other","南投縣政府","115-01-03-006E","116年度新住民多元文化共融與生活適應活動計畫","quote","116/01/04",1150000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDA3MDc="],[5,"other","桃園市中壢區華勛國民小學","115009","115學年度六年級戶外教育勞務採購","quote","116/01/04",1146600,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDEzNDM="],[5,"other","國立基隆女子高級中學","klgsh115031","116年游泳池救生員人力委外案","quote","116/01/04",1119000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDA0NDY="],[5,"other","國史館","116007","116年度國史館檔案史料文物查詢等系統維護案","quote","116/01/04",1100000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDA4OTE="],[5,"other","基隆市立安心幼兒園","116S001","116年度庶務人力委外勞務採購案","quote","116/01/04",982164,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE3NDI="],[5,"other","臺北市立新興國民中學","115Xing11","115學年度7、8年級校外教學隔宿露營活動勞務採購","quote","116/01/04",901000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDA1OTU="],[5,"other","雲林縣土庫鎮公所","115-0065","「2027土庫新春童玩嘉年華活動」委託專業服務","quote","116/01/04",800000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDEzMDE="],[5,"other","台灣糖業股份有限公司雲嘉區處","1161008B02","116年度有機米運送工作暨代收貨款勞務","quote","116/01/04",785903,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDEyNjE="],[5,"other","國立政治大學附屬高級中學","11607","116年度庶務性工作人力業務委外勞務採購","quote","116/01/04",769310,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE2NTg="],[5,"other","新北市政府文化局","115A-212","「2027新北市樂壇新星」委託專業服務採購案","quote","116/01/04",750000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDAzNjM="],[5,"other","國立臺灣大學醫學院附設醫院新竹臺大分院","FQ2606005","115年新竹臺大全院區醫工室FLUKE牌檢校設備校正服務開口合約2年期","limit","116/01/04",730250,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE1Nzg="],[5,"other","交通部民用航空局馬祖航空站","NF-115006","南竿機場樹木修剪及除草(開口契約)","quote","116/01/04",713612,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE0ODk="],[5,"other","經濟部產業園區管理局","11621305","116年度楠梓科技產業園區數位監視系統維護","quote","116/01/04",700000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE1NTM="],[5,"other","新竹市消防局","B116016","116年推動建置臺灣民間自主緊急應變隊中程計畫專案管理勞務委託服務案","quote","116/01/04",700000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDExNTI="],[5,"other","中央選舉委員會","1151221","全球資訊網委外維護案","quote","116/01/04",600000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDEwOTU="],[5,"other","宜蘭縣冬山鄉公所","115-12-21","116年度冬山梅園生命紀念館春秋法會、清明節等期間棚架設備搭設開口合約","quote","116/01/04",600000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDEwODc="],[5,"other","新竹市衛生局","116A0007","「116年度料理影片拍攝製作」委外辦理採購案","quote","116/01/04",600000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDA4MDM="],[5,"other","宜蘭縣羅東鎮公所","115127","116年度羅東壽園春秋祭法會及清明節期間疏運服務案","quote","116/01/04",578000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0MzUzMzQ="],[5,"other","桃園市立會稽國民中學","1160105","115學年度八年級戶外教育","quote","116/01/04",552720,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDAzODM="],[5,"other","高雄市三民區莊敬國民小學","jj11504C","116年度校園事務性工作勞務委外服務","quote","116/01/04",543792,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE0NDM="],[5,"other","苗栗縣立明仁國民中學","1160105","115學年度七年級校外教學活動","quote","116/01/04",535500,1,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0MzkyMTk="],[5,"other","衛生福利部恆春旅遊醫院","HCTH11608","遠距醫療門診影像系統設備維護保養案","quote","116/01/04",530000,1,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0Mzg5NDg="],[5,"other","臺北市立西松高級中學","115C02011","115學年度國七、八隔宿露營","quote","116/01/04",523900,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0Mzk4MzY="],[5,"other","高雄市內門區金竹國民小學","115004","高雄市內門區金竹國小116年度工友事務性勞務委外採購","quote","116/01/04",513375,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDEyNzE="],[5,"other","高雄市立六龜高級中學","116J001","116年度事務性工作勞務委外服務案","quote","116/01/04",513375,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDEyNTY="],[5,"other","苗栗縣大湖鄉公所","115B053","116年度大湖鄉內路樹修剪、枯木移除、道路側溝 清理及邊坡除草(開口契約)","quote","116/01/04",500000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDEyOTQ="],[5,"other","苗栗縣獅潭鄉公所","1151207","116年度獅潭鄉百壽部落路容整理","quote","116/01/04",500000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDA3NzA="],[5,"other","經濟部產業園區管理局臺北分局","113116-02-0005","116年度龜山產業園區路燈維修工作","quote","116/01/04",485160,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE3MDA="],[5,"other","高雄市小港區鳳鳴國民小學","11505","116年度校園事務委外服務勞務採購","quote","116/01/04",470594,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDEwOTg="],[5,"other","交通部觀光署北海岸及觀音山國家風景區管理處","116020","116年度北觀處O.T.廠商財務查核專業服務委託案","quote","116/01/04",400000,1,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0MzI0MjQ="],[5,"other","臺東縣政府","115309430848","關山國小--115學年度六年級學生校外教學活動勞務採購","quote","116/01/04",362500,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDA5MTc="],[5,"other","法務部矯正署基隆監獄","11512","116年度自營作業冷凍產品托運勞務採購案","quote","116/01/04",321949,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDA4OTY="],[5,"other","臺北市立聯合醫院","R115135","115年度視訊設備維護案","quote","116/01/04",320000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDA4Mjc="],[5,"other","台灣電力股份有限公司台東區營業處","1111500040","台東區營業處116年度臨場健康服務工作","quote","116/01/04",258000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE2ODM="],[5,"other","新北市立自強國民中學","115024","115學年度附設幼兒園校外教學委託專業服務","quote","116/01/04",256500,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDA3MTE="],[5,"other","宜蘭縣羅東鎮公所","115126","116年羅東壽園清明節公墓除草工作","quote","116/01/04",237930,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0MzUzMjM="],[5,"other","嘉義縣立六嘉國民中學","LJJH11601180119A","六嘉國中115學年度一、二年級童軍教育生活體驗露營活動勞務採購","quote","116/01/04",226800,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDExMjM="],[5,"other","桃園市龜山區楓樹國民小學","C0814-1151228","115學年度一至六年級及幼兒園在地化戶外教育採購","quote","116/01/04",null,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE0MDY="],[5,"other","內政部","115DZ-RE1222","116年度不動產服務業管理作業系統功能增修及維護、諮詢服務案","quote","116/01/04",null,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDEzMzc="],[5,"other","有限責任國立關山高級工商職業學校員生消費合作社","115018","115學年度第二學期委外辦理學生住宿早晚餐伙食案","quote","116/01/04",null,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDA3NDA="],[5,"other","新北市政府採購處","1160105-3","新北市板橋區116年守望相助隊聯誼活動","limit","116/01/05",40000000,1,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0MTM1NjA="],[5,"other","國立中央大學","N-1151228-01","116-117年學生宿舍室內裝潢預約檢修零星修繕","quote","116/01/05",1498450,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE0OTY="],[5,"other","國防部空軍司令部","EZ16052P021","電氣工廠棚廠修繕案","quote","116/01/05",1485000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0MjY2MjE="],[5,"other","衛生福利部","M1607237","116年度「中西藥併用諮詢資料庫盤點及精進計畫」","quote","116/01/05",1400000,1,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0MzcwMjA="],[5,"other","彰化縣政府","116-091-026-325","116年度彰化縣職業安全衛生業務績效提升計畫勞務採購案","quote","116/01/05",1336857,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE2ODU="],[5,"other","國防部全民防衛動員署","HA16009P023","116年公文暨檔案管理系統維護","quote","116/01/05",1300000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE2Mjg="],[5,"other","新北市政府體育局","115C051","116年新北市全民運動課程報名系統建置委託勞務採購案","quote","116/01/05",1300000,1,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDAyNjk="],[5,"other","臺北市萬華區雙園國民小學","116403","116年度赴日本宮城縣國際交流勞務採購案","quote","116/01/05",1250000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0Mzk1MTk="],[5,"other","新北市政府採購處","1160105E","新北市116年度優良公寓大廈評選、頒獎典禮暨防災士培訓委託專業服務案","quote","116/01/05",1200000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDEwMzY="],[5,"other","臺中市豐原區葫蘆墩國民小學","116hld01","116學年度六年級畢業生活體驗營勞務採購","quote","116/01/05",1035000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0Mzk3NDg="],[5,"other","雲林縣斗南鎮斗南國民小學","TNPS-C1151229","斗南國小116學年度六年級學生校外教學活動採購案","quote","116/01/05",922350,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDA1NjM="],[5,"other","國防部陸軍司令部","FA16013P009","七三群115年度歲末慰勞餐會採購案","quote","116/01/05",900000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0Mzc5Nzk="],[5,"other","臺南市政府經濟發展局","116ECON21S1","116年度永康科技工業區太陽能發電系統設備維護工作案","quote","116/01/05",800000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDA2OTE="],[5,"other","桃園市大溪區仁和國民小學","11601","觀音草漯地區新設校規劃空氣品質監測採購案","quote","116/01/05",682500,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDA5MTk="],[5,"other","國立高雄大學","UKA115078","116年R-page2.0階層式無障礙網站管理平台維護案","quote","116/01/05",519800,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE1MDY="],[5,"other","屏東縣內埔鄉黎明國民小學","LM115012B","屏東縣內埔鄉黎明國民小學115學年度戶外教育專業服務廠商勞務採購","quote","116/01/05",519450,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDA2Nzg="],[5,"other","國防部空軍司令部","EZ16038P020","多功能燃油附件試驗檯研發案","quote","116/01/05",500000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0MzY5MDY="],[5,"other","桃園市桃園區桃園國民小學","TY115-18","115學年度戶外教育活動勞務採購(一至五年級)","quote","116/01/05",497940,1,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0Mzg0MTc="],[5,"other","國立臺南護理專科學校","11546","116年度園藝維護工作委外","quote","116/01/05",470000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDEwOTc="],[5,"other","國軍退除役官兵輔導委員會","FTI116001","116年員工春節餐會採購案","quote","116/01/05",450000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE1NzY="],[5,"other","宜蘭縣立順安國民中學","115006","115學年度隔宿露營勞務採購","quote","116/01/05",424950,1,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0Mzk3MjU="],[5,"other","新北市新店區雙峰國民小學","sfes11510","新北市新店區雙峰國民小學116年度庶務性工作委外採購","quote","116/01/05",400160,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDEwMjQ="],[5,"other","雲林縣政府","1152G10041","青年創業技能培育計畫","quote","116/01/05",400116,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDEyOTY="],[5,"other","國立臺灣大學生物資源暨農學院實驗林管理處","FSY11521","116年度內茅埔營林區修枝、枯危木、風倒木及漂流木緊急處理作業","quote","116/01/05",380000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDEwNTg="],[5,"other","宜蘭縣冬山鄉公所","DS11503A","2027冬山鄉彩繪稻田委託專業服務","quote","116/01/05",368000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDExNzY="],[5,"other","嘉義縣政府","115WH712","116年度外國人法治教育宣導暨釣蝦聯誼競賽","quote","116/01/05",350000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE2MjQ="],[5,"other","桃園市平鎮區義興國民小學","11511","「C棟三、四樓老舊廁所整修工程」委託技術服務採購","quote","116/01/05",333623,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE1NzQ="],[5,"other","南投縣南投市公所","116-29A","南投市公所115年年終歲末感恩餐敘","quote","116/01/05",270000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDEzNjE="],[5,"other","臺南市楠西區楠西國民小學","N1151228","116年度楠西國小、楠西國中午餐熟食運送勞務採購","quote","116/01/05",216000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE0Mjk="],[5,"other","臺中市政府交通局","11512093886","116年度車輛行車事故鑑定前置作業委外辦理及研究發展計畫案","limit","116/01/06",2700000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDA5MzI="],[5,"other","花蓮縣新城鄉公所","rk115050","新城鄉原住民地區參與再生能源設置示範獎勵計畫委託專業服務採購","limit","116/01/06",1500000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDEzMzU="],[5,"other","南投縣政府","116-07-06-005E","116年樂活宜居多元政令宣導計畫","quote","116/01/06",1400000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDEzMTY="],[5,"other","高雄市大樹區公所","1151203","九曲堂車站周邊場域116年度植栽修剪維護案(開口契約)","quote","116/01/06",1379245,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDEwMjI="],[5,"other","交通部民用航空局飛航服務總臺","A1150974KH237PW","116年度高雄機場助航燈光高壓供電迴路絕緣改善開口契約案","quote","116/01/06",1343750,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDA4MTE="],[5,"other","勞動部勞動力發展署中彰投分署","tcnr1150267","116年度園區化糞池水肥抽取勞務採購案","quote","116/01/06",1317200,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDA2OTc="],[5,"other","國家災害防救科技中心","NCDR-S-116015","116年度員工入口網資訊系統功能增修及維護案","quote","116/01/06",1000000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDEzOTA="],[5,"other","臺灣臺北地方檢察署","1151228","115年度業務研討暨文康餐會勞務採購案","quote","116/01/06",520000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDExMDI="],[5,"other","新竹市衛生局","116a0009","116年度IGRA檢驗勞務採購","quote","116/01/06",450000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDA5Nzc="],[5,"other","農業部畜產試驗所","115A081-2","116年度特約醫護人員臨場健康服務","quote","116/01/06",314000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE2Nzc="],[5,"other","新北市立五股國民中學","1151223","116年邊坡安全監測","quote","116/01/06",292950,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE0MjM="],[5,"other","衛生福利部草屯療養院","115341050","ISO 50001：2018能源管理系統建置輔導及驗證追查工作","quote","116/01/06",250000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE1OTI="],[5,"other","苗栗縣通霄鎮公所","TSA-116","通霄鎮116年度春節敦親睦鄰暨節約能源宣導活動餐飲服務","quote","116/01/06",246000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE1MDU="],[5,"other","新北市三峽區北大國民小學","1160107","115學年度第2學期五年級戶外教學活動","quote","116/01/06",181350,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE0MTM="],[5,"other","經濟部商業發展署","D116602","116年度「傳統市集基礎設施優化計畫」","limit","116/01/07",14000000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzEzNzg0MDE="],[5,"other","澎湖縣政府","2027PHAM","「2027澎湖國際海上花火節」舞台活動及行銷委託專業服務採購案","limit","116/01/07",9000000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDA0ODY="],[5,"other","彰化縣政府","115-074-111-344","116年度彰化縣社政系統維護及優化計畫案","limit","116/01/07",4664200,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE0NzE="],[5,"other","衛生福利部","M1616146","116年度「精進全民健康保險資源配置與業務監理指標之關連評析」","limit","116/01/07",2850000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDA2MTY="],[5,"other","宜蘭縣南澳鄉南澳國民小學","nanao1151201","2027年英國倫敦國際籃球分齡錦標賽採購案","limit","116/01/07",1875000,1,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0Mzk3NDU="],[5,"other","國立中科實驗高級中學","nehs11522","116年度游泳池管理救生員勞務委外採購案","quote","116/01/07",1308510,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE1ODM="],[5,"other","衛生福利部豐原醫院","FYH1151621","2027婦產科醫療業務支援採購案","quote","116/01/07",1085220,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDEzODU="],[5,"other","高雄市苓雅區凱旋國民小學","1151215","115學年度一到六年級戶外教育勞務採購案","quote","116/01/07",932550,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDAwNjc="],[5,"other","桃園市龜山區公所","11601","桃園市龜山區福源市民活動中心後方邊坡復建工程委託技術服務","quote","116/01/07",858758,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE2NDA="],[5,"other","交通部觀光署阿里山國家風景區管理處","C115-43","116年阿里山旅遊安全活動執行案","quote","116/01/07",829500,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE0NTk="],[5,"other","國家人權博物館","11611Z","「2027人權講座」委託專業服務案","quote","116/01/07",780000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE2ODA="],[5,"other","新北市立聯合醫院","K116008","116年度發電機維護保養（2年期）","quote","116/01/07",720000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDExMTg="],[5,"other","桃園市政府勞動局","1160108SA","116年度身心障礙者創業準備輔導及研習計畫","quote","116/01/07",470680,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE2NDM="],[5,"other","彰化縣立秀水國民中學","1151202","彰化縣立秀水國民中學「115學年度一年校外教學參觀活動」採購案","quote","116/01/07",393220,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE0OTM="],[5,"other","新北市三峽區三峽國民小學","SHPS-11525","116年度三峽國小庶務性工作委外採購案","quote","116/01/07",370800,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDEyNjg="],[5,"other","台灣電力股份有限公司綜合施工處","6021500015","綜合施工處116年度臨場健康服務工作","quote","116/01/07",307200,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE0NjE="],[5,"other","台灣糖業股份有限公司畜殖事業部","49L1151201","116年品檢暨研發組儀器設備校正","quote","116/01/07",172253,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDEyMjE="],[5,"other","衛生福利部食品藥物管理署","MOHW116-FDA-F-113-000321","116年度「輸入食品管理系統維運及擴充」","limit","116/01/08",9583000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDEwMzk="],[5,"other","臺中市立臺中第一高級中等學校","1151202","臺中一中116年「解癮－解開毒品上癮的真相」反毒教育特展","limit","116/01/08",7742160,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE3ODU="],[5,"other","衛生福利部食品藥物管理署","116TFDA-FS-201","116年度「深耕食品輸入業者法規知能與輔導」","limit","116/01/08",7000000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDEwNzI="],[5,"other","臺南市政府消防局","TNCFD1167109","臺南市政府消防局116年工作安全作業輔助團隊委託勞務採購案","limit","116/01/08",5000000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDEzMjg="],[5,"other","花蓮縣政府","1150235760","「116-117年度花蓮縣光華樂活創意園區(後期)土壤及地下水檢測」委託專業服務案","limit","116/01/08",4996400,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE0ODU="],[5,"other","基隆市政府","115AD380","基隆市政府社福政策戶外媒體宣導案","limit","116/01/08",3800000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE0NDg="],[5,"other","臺北市都市更新處","116006","116年度臺北市都市再生行動育成實驗","limit","116/01/08",2500000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDEyNzQ="],[5,"other","桃園市立八德國民中學","PD1151203","116學年度八年級戶外教育(隔宿露營)","limit","116/01/08",1873800,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE2Mzc="],[5,"other","桃園市大溪區中興國民小學","034660-115008","115學年度六年級畢業旅行活動","quote","116/01/08",180510,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDA4ODE="],[5,"other","運動部全民運動署","115-02-038","運動部全民運動署「115學年度國小棒球硬式組及軟式組聯賽案」","limit","116/01/11",19570000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0MTI1MjU="],[5,"other","苗栗縣政府","115380","116年度苗栗縣獅潭鄉及卓蘭鎮非都市計畫地區圖解數化地籍圖整合建置作業案","limit","116/01/11",16714000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0Mjc3MDY="],[5,"other","交通部公路局南區養護工程分局","1155030914","116年度行道樹光達資料數位化、基本資料調查暨風險評估委託服務工作","limit","116/01/11",15892105,1,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0MjkyMzg="],[5,"other","苗栗縣政府","115363","116年度苗栗縣公館鄉及獅潭鄉非都市計畫地區圖解數化地籍圖整合建置作業案","limit","116/01/11",14580000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0MTk3Mjg="],[5,"other","臺東縣卑南鄉公所","BJG115077","116年度路燈維修汰換開口契約","limit","116/01/11",8000000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDA0NzY="],[5,"other","文化部文化資產局","11512241","116年度重要傳統工藝輔助培力計畫","limit","116/01/11",4500000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDAzNTU="],[5,"other","高雄市稅捐稽徵處","116B011201","116年度結合統一發票推行辦理全國性使用牌照稅開徵宣導專業服務案","limit","116/01/11",4360000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDExNDg="],[5,"other","國立科學工藝博物館","116003","116年夏令營課程","limit","116/01/11",3510000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE3NTQ="],[5,"other","新竹市政府","1150462","新竹市116年度提升勞動業務服務績效計畫","limit","116/01/11",3420000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDA4OTQ="],[5,"other","桃園市立福豐國民中學","116F003","116學年度九年級畢業旅行校外活動","limit","116/01/11",3390800,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDExOTc="],[5,"other","高雄市政府消防局","116-C05","116年消防工作安全作業輔助團隊委託勞務採購案","limit","116/01/11",2750000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE3Njk="],[5,"other","桃園市政府工務局","1151223-1","116年度外籍家庭看護工支援服務計畫","limit","116/01/11",2396063,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE3Mjg="],[5,"other","臺北市稅捐稽徵處","1160122903","116年資訊安全與個資管理制度服務採購案","limit","116/01/11",2335000,1,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0Mjk3OTA="],[5,"other","臺北市政府衛生局","W11603","116年食安智學堂暨衛生標示法規輔導委託專業講習服務計畫","limit","116/01/11",1850000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDAzODY="],[5,"other","桃園市桃園區青溪國民小學","1150032","桃園市116年度幼兒園STEAM教育嘉年華","limit","116/01/11",1806700,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDA5Mzg="],[5,"other","桃園市立南崁高級中等學校","GOODS-650","115學年度日本教育旅行採購案","limit","116/01/11",1785000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDA5MDU="],[5,"other","經濟部標準檢驗局","1D201151210-105","116年度「資訊處理相關國際標準調和及國家標準草案研擬」委辦計畫","limit","116/01/11",1650000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDExODY="],[5,"other","屏東縣政府","B057-1151224-1B","屏東縣身心障礙婦女育兒支持服務計畫","limit","116/01/11",1600000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDA1NDg="],[5,"other","衛生福利部中區老人之家","116-025","116年度營養服務勞務承攬採購案","limit","116/01/11",1522296,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDEwMjM="],[5,"other","臺南市政府文化局","TC115C217","116年《S–Life新生活藝文誌》委託編印案","limit","116/01/11",1500000,1,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDAzNjE="],[5,"other","苗栗縣動物保護防疫所","115MA012","苗栗縣動物收容管理及動物保護案件管理資訊系統","quote","116/01/11",1470000,1,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0MzcwNzk="],[5,"other","新竹市文化局","115123","「115-116年度新竹市影像博物館教具箱推廣活動」委託規劃執行案","quote","116/01/11",1045000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDA3Mzk="],[5,"other","內政部","115TJ-YH121401","116年度內政統計資料庫系統維護案","limit","116/01/11",893000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDExNTg="],[5,"other","內政部建築研究所","11615A1002","116年度資訊安全管理系統（ISMS）維護服務案","limit","116/01/11",750000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDA3ODM="],[5,"other","臺中市立大甲國民中學","11601","臺中市立大甲國民中學115學年度七年級校外教學活動採購案","quote","116/01/11",620000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDEwMTU="],[5,"other","彰化縣員林市公所","02115045","彰化縣員林市116年度市民團體意外傷害保險","limit","116/01/12",19500000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0MjU3NDc="],[5,"other","衛生福利部","M1509575","115年度「偏遠地區無人機醫療物資運送及災害應變航線暨管理資訊平台建置計畫」","limit","116/01/12",19000000,1,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0MzgxNDg="],[5,"other","臺灣港務股份有限公司","A0S262401","多功能經貿園區特定區特貿一用地招商顧問委託專業服務案","limit","116/01/12",13500000,1,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzEzOTk5NTM="],[5,"other","內政部國土測繪中心","NLSC-116-14","116年度多維度國家空間資訊服務平臺功能擴充及維護採購案","limit","116/01/12",9970000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDEyNDQ="],[5,"other","桃園市桃園區公所","116-TY-018","桃園區公所116年度里鄰長聯誼暨研習訓練活動","limit","116/01/12",8377900,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDExNDA="],[5,"other","新竹縣政府","W116-401","新竹縣116年度防汛整合暨水情監測設備維運計畫委託專業服務案","limit","116/01/12",6500000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0MDk1MzY="],[5,"other","勞動部勞動力發展署桃竹苗分署","116Y112","116年度職業訓練計畫廣告媒體統籌","limit","116/01/12",4613136,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE0MDk="],[5,"other","嘉義市政府","115386","116年嘉義市特色店家形象再造計畫委託專業服務案","limit","116/01/12",3500000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE0Njc="],[5,"other","衛生福利部","M1604155","「衛生福利部第5屆全國績優社政人員選拔及表揚計畫」","limit","116/01/12",2900000,1,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0Mzk5NTE="],[5,"other","臺南市政府經濟發展局","116ECON09S2","116年臺南市工廠危險物品查訪輔導計畫","limit","116/01/12",2000000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDExMTI="],[5,"other","國立東華大學附設實驗國民小學","116001","116年暑期日本國際交流活動","limit","116/01/12",1820000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE3MTE="],[5,"other","高雄市左營區勝利國民小學","11519","115學年度日本長野縣朝日小學國際交流活動","limit","116/01/12",1620000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDA1MDU="],[5,"other","交通部公路局","115107","臺灣公路工程期刊第53卷至第55卷印製與寄送","quote","116/01/12",1346454,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0MzkzOTE="],[5,"other","高雄市楠梓區楠陽國民小學","115E17","115學年度一~五年級戶外教育活動勞務委託採購案","quote","116/01/12",1122925,1,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0MzYzOTg="],[5,"other","台灣糖業股份有限公司研究所","11538","代謝物標靶定量及非標靶代謝體學分析預約式委託檢測","quote","116/01/12",659000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDEyOTc="],[5,"other","花蓮縣政府","SC1150028033","花蓮縣政府委辦「116年度失業者職業訓練」","limit","116/01/13",9260000,1,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDAyOTQ="],[5,"other","新竹市政府","1150465","新竹市116年度新住民家庭服務中心","limit","116/01/13",5840000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE3NzI="],[5,"other","彰化縣大村鄉公所","115-22042","大村鄉南勢社區活動中心(鎮北段566地號)興辦事業計畫(含土地變更編定及使用執照變更)委託服務案","quote","116/01/13",1000000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDA4Mzg="],[5,"other","臺北市西湖實驗國民中學","116004","115學年度七、八年級校外教學勞務採購","quote","116/01/13",263160,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDA5NDU="],[5,"other","新竹縣竹北市十興國民小學","SHES11602","十興國小115學年度二年級戶外教育活動","quote","116/01/13",254264,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDExODE="],[5,"other","交通部觀光署","115113012","2027年越南市場台灣觀光公關宣傳計畫","limit","116/01/14",15510000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0MjYzMzM="],[5,"other","國立臺灣師範大學附屬高級中學","115-GA-19","115學年度美術班國際教育旅行","limit","116/01/14",2500000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDAwODQ="],[5,"other","經濟部","11521792720","116年度關鍵技術鑑定暨產業鏈資料庫維護計畫","limit","116/01/15",18000000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDA5MTM="],[5,"other","高雄市政府青年局","KYB116004","116年大港青年職場實習及接軌計畫","limit","116/01/15",13756000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE2OTY="],[5,"other","有限責任國立岡山高級中學員生消費合作社","11601","116年本校員生消費合作社辦理集中供應午餐委外採購","limit","116/01/18",18200000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE3MTk="],[5,"other","國立臺灣師範大學","NU21151217061Y","116年國中教育會考答案卡(卷)製作及分裝闈場作業","limit","116/01/18",14390000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDA5NzA="],[5,"other","農業部農業試驗所","1162001","116年試驗農場田間作業委外承攬","limit","116/01/18",10602204,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDEyNzI="],[5,"other","衛生福利部","M1609244","116年度「長照服務費用支付審核系統維運暨功能增修案」","limit","116/01/19",22744619,1,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0MzczMDQ="],[5,"other","法官學院","11601-01","法官學院116年至117年恆春地區研習會3班次住宿及餐飲委外勞務採購案","quote","116/01/20",1150500,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDEyNjQ="],[5,"other","新北市政府採購處","1160121-1","116年新北市永和區新巴士路線委託營運服務(第3區)","limit","116/01/21",12840000,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0Mzc4MjI="],[5,"other","原住民族委員會","115135","「116年度原住民保留地禁伐補償圖台系統」資訊服務採購案","limit","116/01/22",24126131,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDA4MzM="],[5,"other","交通部民用航空局飛航服務總臺","A1150897SEC243","飛航服務總臺北部與南部飛航服務園區新航管作業大樓與動力機房擴建工程委託專案管理技術服務採購案","limit","116/01/27",105295453,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzEzODk2ODU="],[5,"other","國營臺灣鐵路股份有限公司","L0215P2197U","臺鐵沿線非商業主力標的結合地方創生活化規劃總顧問委託專業服務採購案","limit","116/01/28",9514286,0,"https://web.pcc.gov.tw/prkms/urlSelector/common/tpam?pk=NzE0NDE1MjM="]];
+var BASE = "2026-12-29";
+var GROUPS = [
+  {id:1,label:"農業部農村發展及水土保持署",short:"農村水保署"},
+  {id:2,label:"農業部林業及自然保育署",short:"林業保育署"},
+  {id:3,label:"農業部農田水利署",short:"農田水利署"},
+  {id:4,label:"經濟部水利署",short:"水利署"},
+  {id:5,label:"其他單位",short:"其他單位"}
+];
+var TIERS = [
+  {id:"ai",label:"AI／人工智慧相關",color:"#b7791f"},
+  {id:"soil",label:"水土保持相關",color:"#1e7a6b"},
+  {id:"water",label:"水利工程相關",color:"#2b6cb0"},
+  {id:"env",label:"環境相關",color:"#5a8f3e"},
+  {id:"other",label:"其他",color:"#8a94a0"}
+];
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function daysLeft(roc){
+  var p=roc.split("/").map(Number); if(p.length!==3||p.some(isNaN)) return null;
+  var iso=(p[0]+1911)+"-"+String(p[1]).padStart(2,"0")+"-"+String(p[2]).padStart(2,"0");
+  return Math.round((new Date(iso+"T00:00:00+08:00")-new Date(BASE+"T00:00:00+08:00"))/86400000);
+}
+function fmtBudget(b){
+  if(b==null) return "預算未顯示";
+  if(b>=100000000) return (b/100000000).toFixed(2).replace(/\.?0+$/,"")+" 億元";
+  return (b/10000).toLocaleString("zh-TW",{maximumFractionDigits:1})+" 萬元";
+}
+function fmtWan(b){ return b>=100000000 ? (b/100000000).toFixed(1)+"億" : Math.round(b/10000).toLocaleString("zh-TW")+"萬"; }
+function sum(rows){return rows.reduce(function(s,c){return s+(c[7]||0);},0);}
+
+var byGroup=GROUPS.map(function(g){var r=CASES.filter(function(c){return c[0]===g.id;});
+  return {id:g.id,label:g.label,short:g.short,count:r.length,budget:sum(r)};});
+var byTier=TIERS.map(function(t){var r=CASES.filter(function(c){return c[0]===5&&c[1]===t.id;});
+  return {id:t.id,label:t.label,color:t.color,count:r.length,budget:sum(r)};});
+var focus=CASES.filter(function(c){return c[0]<=4;});
+var relevant=CASES.filter(function(c){return c[0]<=4||(c[1]&&c[1]!=="other");}).length;
+var urgentRows=CASES.filter(function(c){var d=daysLeft(c[6]);return d!=null&&d>=0&&d<=7;});
+var corrected=CASES.filter(function(c){return c[8];}).length;
+var totalBudget=sum(CASES);
+var deadlineBuckets=[{label:"3天內",count:0},{label:"4–7天",count:0},{label:"8–14天",count:0},{label:"15天以上",count:0}];
+CASES.forEach(function(c){var d=daysLeft(c[6]);if(d==null||d<0)return;
+  deadlineBuckets[d<=3?0:d<=7?1:d<=14?2:3].count++;});
+var budgetBuckets=[{label:"未滿100萬",count:0},{label:"100–500萬",count:0},{label:"500–1,000萬",count:0},{label:"1,000–5,000萬",count:0},{label:"5,000萬以上",count:0}];
+CASES.forEach(function(c){if(c[7]==null)return;var b=c[7];
+  budgetBuckets[b<1000000?0:b<5000000?1:b<10000000?2:b<50000000?3:4].count++;});
+var top5=CASES.slice().sort(function(a,b){return (b[7]||0)-(a[7]||0);}).slice(0,5);
+
+/* 摘要卡 */
+document.getElementById("cards").innerHTML=[
+  ["符合條件總筆數",CASES.length+" 筆","總預算 "+fmtWan(totalBudget)+"元",""],
+  ["四個關注署",focus.length+" 筆","預算 "+fmtWan(sum(focus))+"元",""],
+  ["水保／水利／環境／AI 相關",relevant+" 筆","佔 "+Math.round(relevant/CASES.length*100)+"%",""],
+  ["7 天內截標",urgentRows.length+" 筆","需優先評估"," red"]
+].map(function(x){return '<div class="card"><p class="lab">'+x[0]+'</p><p class="val'+x[3]+'">'+x[1]+'</p><p class="note">'+x[2]+'</p></div>';}).join("");
+
+/* 分析 */
+document.getElementById("analysis").innerHTML=[
+  "四個關注署共 "+focus.length+" 筆（"+byGroup.slice(0,4).map(function(g){return g.short+" "+g.count+" 筆";}).join("、")+"），預算合計 "+fmtBudget(sum(focus))+"，是今天優先檢視的範圍。",
+  "其他單位 "+byGroup[4].count+" 筆中，AI／人工智慧 "+byTier[0].count+" 筆排最前面，其後水土保持 "+byTier[1].count+" 筆、水利工程 "+byTier[2].count+" 筆、環境 "+byTier[3].count+" 筆。",
+  "截標壓力：3 天內 "+deadlineBuckets[0].count+" 筆、4–7 天 "+deadlineBuckets[1].count+" 筆，合計 "+urgentRows.length+" 筆一週內截止；其中更正公告 "+corrected+" 筆，投標前請確認最新版本。",
+  "預算結構以 100–500 萬元級距最多（"+budgetBuckets[1].count+" 筆）；5,000 萬元以上大案 "+budgetBuckets[4].count+" 筆。"
+].map(function(t){return "<li>"+esc(t)+"</li>";}).join("");
+document.getElementById("top5").innerHTML=top5.map(function(c,i){
+  return '<li><span class="n">'+(i+1)+'.</span><a href="'+esc(c[9])+'" target="_blank" rel="noreferrer">'+esc(c[4])+'</a> <span class="meta">'+esc(c[2])+"・"+fmtBudget(c[7])+"・截標 "+esc(c[6])+"</span></li>";
+}).join("");
+
+/* 圖表（橫向長條） */
+function chart(title,rows,note){
+  var max=Math.max.apply(null,rows.map(function(r){return r.value;}).concat([1]));
+  return '<div class="chart"><h3>'+esc(title)+'</h3>'+rows.map(function(r){
+    return '<div class="bar-row"><span class="bl">'+esc(r.label)+'</span><span class="bar-track"><span class="bar-fill" style="display:block;width:'+Math.max(1,r.value/max*100)+'%;background:'+r.color+'"></span></span><span class="bv">'+esc(r.text)+"</span></div>";
+  }).join("")+(note?'<p class="fn">'+esc(note)+"</p>":"")+"</div>";
+}
+document.getElementById("charts").innerHTML=
+  chart("各組筆數",byGroup.map(function(g){return {label:g.short,value:g.count,text:g.count+" 筆",color:"#14304d"};}))+
+  chart("各組預算合計（萬元）",byGroup.map(function(g){var w=Math.round(g.budget/10000);
+    return {label:g.short,value:w,text:w.toLocaleString("zh-TW")+"萬",color:"#1e7a6b"};}))+
+  chart("其他單位相關性分佈",byTier.map(function(t){return {label:t.label.replace("相關",""),value:t.count,text:t.count+" 筆",color:t.color};}))+
+  chart("截標時間分佈（距公告日）",deadlineBuckets.map(function(b,i){
+    return {label:b.label,value:b.count,text:b.count+" 筆",color:i===0?"#c0392b":i===1?"#b7791f":"#2b6cb0"};}))+
+  chart("預算級距分佈",budgetBuckets.map(function(b){return {label:b.label,value:b.count,text:b.count+" 筆",color:"#5a6b7d"};}),"另有 "+CASES.filter(function(c){return c[7]==null;}).length+" 筆未顯示預算，未納入級距統計。");
+
+/* 篩選與清單 */
+var state={q:"",group:0,tier:"all",way:"all",urgent:false,showOther:false};
+function chip(label,active,onclick){
+  var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=label;
+  b.setAttribute("aria-pressed",active?"true":"false");b.addEventListener("click",onclick);return b;
+}
+function renderChips(){
+  var gc=document.getElementById("groupChips");gc.innerHTML="";
+  gc.appendChild(chip("全部 "+CASES.length,state.group===0,function(){state.group=0;render();}));
+  byGroup.forEach(function(g){gc.appendChild(chip(g.short+" "+g.count,state.group===g.id,function(){
+    state.group=state.group===g.id?0:g.id;render();}));});
+  var tc=document.getElementById("tierChips");tc.innerHTML="";
+  tc.appendChild(chip("全部相關性",state.tier==="all",function(){state.tier="all";render();}));
+  byTier.forEach(function(t){tc.appendChild(chip(t.label.replace("相關","")+" "+t.count,state.tier===t.id,function(){
+    state.tier=state.tier===t.id?"all":t.id;render();}));});
+}
+function filtered(){
+  var q=state.q.trim().toLowerCase();
+  return CASES.filter(function(c){
+    if(state.group!==0&&c[0]!==state.group)return false;
+    if(state.tier!=="all"&&!(c[0]===5&&c[1]===state.tier))return false;
+    if(state.way!=="all"&&c[5]!==state.way)return false;
+    if(state.urgent){var d=daysLeft(c[6]);if(d==null||d<0||d>7)return false;}
+    if(q&&(c[2]+" "+c[4]+" "+c[3]).toLowerCase().indexOf(q)===-1)return false;
+    return true;
+  });
+}
+function caseList(rows){
+  return '<ol class="cases">'+rows.map(function(c,i){
+    var d=daysLeft(c[6]),urg=d!=null&&d>=0&&d<=7;
+    return '<li class="case"><span class="idx">'+(i+1)+'</span><div class="body">'+
+      '<span class="name"><a href="'+esc(c[9])+'" target="_blank" rel="noreferrer">'+esc(c[4])+"</a>"+
+      (c[8]?'<span class="badge">更正公告</span>':"")+"</span>"+
+      '<p class="org">'+esc(c[2])+"・案號 "+esc(c[3])+"・"+(c[5]==="limit"?"公開評選／徵求":"公開取得企劃書")+"</p>"+
+      '<p class="facts"><span'+(urg?' class="urgent"':"")+">截標 "+esc(c[6])+(d!=null&&d>=0?"（"+(d===0?"今天":d+" 天後")+"）":"")+
+      '</span><span class="budget">'+fmtBudget(c[7])+"</span></p></div></li>";
+  }).join("")+"</ol>";
+}
+function render(){
+  renderChips();
+  var rows=filtered();
+  var searching=state.q.trim()!==""||state.group!==0||state.tier!=="all"||state.way!=="all"||state.urgent;
+  document.getElementById("showing").textContent="顯示 "+rows.length+" / "+CASES.length+" 筆";
+  var html="";
+  if(rows.length===0) html='<p class="empty">沒有符合篩選條件的案件，請調整搜尋或篩選。</p>';
+  GROUPS.forEach(function(g){
+    var gr=rows.filter(function(c){return c[0]===g.id;});
+    if(!gr.length)return;
+    html+='<section class="group" aria-label="'+esc(g.label)+'"><div class="ghead"><span class="num">'+g.id+
+      "</span><h2>"+esc(g.label)+'</h2><span class="gmeta">'+gr.length+" 筆・預算 "+fmtWan(sum(gr))+"元</span></div>";
+    if(g.id<5){ html+=caseList(gr); }
+    else{
+      TIERS.forEach(function(t){
+        var tr=gr.filter(function(c){return c[1]===t.id;});
+        if(!tr.length)return;
+        html+='<div class="tier"><h3><span class="swatch" style="background:'+t.color+'"></span>'+esc(t.label)+
+          '<span class="tmeta">'+tr.length+" 筆・"+fmtWan(sum(tr))+"元</span></h3>";
+        if(t.id==="other"&&!state.showOther&&!searching){
+          html+='<button type="button" class="expand" id="expandOther">展開其他 '+tr.length+" 筆</button>";
+        }else{
+          html+=caseList(tr);
+          if(t.id==="other"&&state.showOther&&!searching)
+            html+='<button type="button" class="collapse" id="collapseOther">收合其他案件</button>';
+        }
+        html+="</div>";
+      });
+    }
+    html+="</section>";
+  });
+  document.getElementById("list").innerHTML=html;
+  var ex=document.getElementById("expandOther");
+  if(ex)ex.addEventListener("click",function(){state.showOther=true;render();});
+  var co=document.getElementById("collapseOther");
+  if(co)co.addEventListener("click",function(){state.showOther=false;render();});
+}
+document.getElementById("q").addEventListener("input",function(e){state.q=e.target.value;render();});
+document.getElementById("way").addEventListener("change",function(e){state.way=e.target.value;render();});
+document.getElementById("urgent").addEventListener("change",function(e){state.urgent=e.target.checked;render();});
+render();
+</script>
+</body>
+</html>
