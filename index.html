@@ -40,21 +40,7 @@ h1{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(1.7rem,5vw,
 .panel{background:var(--surface);border:1px solid var(--border);border-radius:1rem;padding:1.25rem;margin-top:1.5rem}
 .panel h2{font-family:"Noto Serif TC",serif;font-size:1.3rem;margin:0}
 .panel ul{margin:.75rem 0 0;padding-left:1.25rem;line-height:1.75;font-size:.97rem}
-.panel h3{margin:1rem 0 0;font-size:1rem}
-.top5{margin:.5rem 0 0;padding:0;list-style:none;line-height:1.7;font-size:.97rem}
-.top5 .n{color:var(--dim);margin-right:.4rem}
-.top5 a,.case a{font-weight:700;text-decoration:underline;text-decoration-color:var(--amber);text-decoration-thickness:2px;text-underline-offset:3px}
-.top5 .meta{color:var(--dim)}
-.charts{display:grid;gap:1rem;margin-top:1.5rem}
-@media(min-width:768px){.charts{grid-template-columns:1fr 1fr}}
-.chart{background:var(--surface);border:1px solid var(--border);border-radius:1rem;padding:1rem}
-.chart h3{margin:0 0 .8rem;font-size:1rem}
-.chart .fn{color:var(--dim);font-size:.82rem;margin:.6rem 0 0}
-.bar-row{display:grid;grid-template-columns:6.2rem 1fr 4.6rem;align-items:center;gap:.5rem;margin:.45rem 0;font-size:.85rem}
-.bar-row .bl{text-align:right;color:var(--dim);line-height:1.25}
-.bar-track{background:var(--track);border-radius:.35rem;height:1.15rem;overflow:hidden}
-.bar-fill{height:100%;border-radius:.35rem;min-width:2px}
-.bar-row .bv{font-weight:700;font-variant-numeric:tabular-nums}
+.case a{font-weight:700;text-decoration:underline;text-decoration-color:var(--amber);text-decoration-thickness:2px;text-underline-offset:3px}
 .filters{background:var(--surface);border:1px solid var(--border);border-radius:1rem;padding:1rem;margin-top:2rem}
 .frow{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
 .frow input[type="search"]{flex:1 1 11rem;min-width:0;padding:.45rem .75rem;border:1px solid var(--border);border-radius:.6rem;background:var(--bg);color:var(--text)}
@@ -104,11 +90,7 @@ footer{margin-top:3rem;border-top:1px solid var(--border);padding-top:1rem;color
   <section class="panel" aria-label="專業分析">
     <h2>今日分析</h2>
     <ul id="analysis"></ul>
-    <h3>預算最高五案</h3>
-    <ol class="top5" id="top5"></ol>
   </section>
-
-  <section class="charts" aria-label="圖表" id="charts"></section>
 
   <section class="filters" aria-label="篩選搜尋">
     <div class="frow">
@@ -177,7 +159,6 @@ CASES.forEach(function(c){var d=daysLeft(c[6]);if(d==null||d<0)return;
 var budgetBuckets=[{label:"未滿100萬",count:0},{label:"100–500萬",count:0},{label:"500–1,000萬",count:0},{label:"1,000–5,000萬",count:0},{label:"5,000萬以上",count:0}];
 CASES.forEach(function(c){if(c[7]==null)return;var b=c[7];
   budgetBuckets[b<1000000?0:b<5000000?1:b<10000000?2:b<50000000?3:4].count++;});
-var top5=CASES.slice().sort(function(a,b){return (b[7]||0)-(a[7]||0);}).slice(0,5);
 
 /* 摘要卡 */
 document.getElementById("cards").innerHTML=[
@@ -194,25 +175,6 @@ document.getElementById("analysis").innerHTML=[
   "截標壓力：3 天內 "+deadlineBuckets[0].count+" 筆、4–7 天 "+deadlineBuckets[1].count+" 筆，合計 "+urgentRows.length+" 筆一週內截止；其中更正公告 "+corrected+" 筆，投標前請確認最新版本。",
   "預算結構以 100–500 萬元級距最多（"+budgetBuckets[1].count+" 筆）；5,000 萬元以上大案 "+budgetBuckets[4].count+" 筆。"
 ].map(function(t){return "<li>"+esc(t)+"</li>";}).join("");
-document.getElementById("top5").innerHTML=top5.map(function(c,i){
-  return '<li><span class="n">'+(i+1)+'.</span><a href="'+esc(c[9])+'" target="_blank" rel="noreferrer">'+esc(c[4])+'</a> <span class="meta">'+esc(c[2])+"・"+fmtBudget(c[7])+"・截標 "+esc(c[6])+"</span></li>";
-}).join("");
-
-/* 圖表（橫向長條） */
-function chart(title,rows,note){
-  var max=Math.max.apply(null,rows.map(function(r){return r.value;}).concat([1]));
-  return '<div class="chart"><h3>'+esc(title)+'</h3>'+rows.map(function(r){
-    return '<div class="bar-row"><span class="bl">'+esc(r.label)+'</span><span class="bar-track"><span class="bar-fill" style="display:block;width:'+Math.max(1,r.value/max*100)+'%;background:'+r.color+'"></span></span><span class="bv">'+esc(r.text)+"</span></div>";
-  }).join("")+(note?'<p class="fn">'+esc(note)+"</p>":"")+"</div>";
-}
-document.getElementById("charts").innerHTML=
-  chart("各組筆數",byGroup.map(function(g){return {label:g.short,value:g.count,text:g.count+" 筆",color:"#14304d"};}))+
-  chart("各組預算合計（萬元）",byGroup.map(function(g){var w=Math.round(g.budget/10000);
-    return {label:g.short,value:w,text:w.toLocaleString("zh-TW")+"萬",color:"#1e7a6b"};}))+
-  chart("其他單位相關性分佈",byTier.map(function(t){return {label:t.label.replace("相關",""),value:t.count,text:t.count+" 筆",color:t.color};}))+
-  chart("截標時間分佈（距公告日）",deadlineBuckets.map(function(b,i){
-    return {label:b.label,value:b.count,text:b.count+" 筆",color:i===0?"#c0392b":i===1?"#b7791f":"#2b6cb0"};}))+
-  chart("預算級距分佈",budgetBuckets.map(function(b){return {label:b.label,value:b.count,text:b.count+" 筆",color:"#5a6b7d"};}),"另有 "+CASES.filter(function(c){return c[7]==null;}).length+" 筆未顯示預算，未納入級距統計。");
 
 /* 篩選與清單 */
 var state={q:"",group:0,tier:"all",way:"all",urgent:false,showOther:false};
