@@ -37,9 +37,6 @@ h1{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(1.7rem,5vw,
 .card .val{font-family:"Noto Serif TC",serif;font-weight:900;font-size:1.85rem;margin:.2rem 0 0}
 .card .val.red{color:var(--red)}
 .card .note{color:var(--dim);font-size:.88rem;margin:.2rem 0 0}
-.panel{background:var(--surface);border:1px solid var(--border);border-radius:1rem;padding:1.25rem;margin-top:1.5rem}
-.panel h2{font-family:"Noto Serif TC",serif;font-size:1.3rem;margin:0}
-.panel ul{margin:.75rem 0 0;padding-left:1.25rem;line-height:1.75;font-size:.97rem}
 .case a{font-weight:700;text-decoration:underline;text-decoration-color:var(--amber);text-decoration-thickness:2px;text-underline-offset:3px}
 .filters{background:var(--surface);border:1px solid var(--border);border-radius:1rem;padding:1rem;margin-top:2rem}
 .frow{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
@@ -86,11 +83,6 @@ footer{margin-top:3rem;border-top:1px solid var(--border);padding-top:1rem;color
   </header>
 
   <section class="cards" aria-label="摘要數字" id="cards"></section>
-
-  <section class="panel" aria-label="專業分析">
-    <h2>今日分析</h2>
-    <ul id="analysis"></ul>
-  </section>
 
   <section class="filters" aria-label="篩選搜尋">
     <div class="frow">
@@ -151,15 +143,7 @@ var byTier=TIERS.map(function(t){var r=CASES.filter(function(c){return c[0]===5&
 var focus=CASES.filter(function(c){return c[0]<=4;});
 var relevant=CASES.filter(function(c){return c[0]<=4||(c[1]&&c[1]!=="other");}).length;
 var urgentRows=CASES.filter(function(c){var d=daysLeft(c[6]);return d!=null&&d>=0&&d<=7;});
-var corrected=CASES.filter(function(c){return c[8];}).length;
 var totalBudget=sum(CASES);
-var deadlineBuckets=[{label:"3天內",count:0},{label:"4–7天",count:0},{label:"8–14天",count:0},{label:"15天以上",count:0}];
-CASES.forEach(function(c){var d=daysLeft(c[6]);if(d==null||d<0)return;
-  deadlineBuckets[d<=3?0:d<=7?1:d<=14?2:3].count++;});
-var budgetBuckets=[{label:"未滿100萬",count:0},{label:"100–500萬",count:0},{label:"500–1,000萬",count:0},{label:"1,000–5,000萬",count:0},{label:"5,000萬以上",count:0}];
-CASES.forEach(function(c){if(c[7]==null)return;var b=c[7];
-  budgetBuckets[b<1000000?0:b<5000000?1:b<10000000?2:b<50000000?3:4].count++;});
-
 /* 摘要卡 */
 document.getElementById("cards").innerHTML=[
   ["符合條件總筆數",CASES.length+" 筆","總預算 "+fmtWan(totalBudget)+"元",""],
@@ -168,13 +152,6 @@ document.getElementById("cards").innerHTML=[
   ["7 天內截標",urgentRows.length+" 筆","需優先評估"," red"]
 ].map(function(x){return '<div class="card"><p class="lab">'+x[0]+'</p><p class="val'+x[3]+'">'+x[1]+'</p><p class="note">'+x[2]+'</p></div>';}).join("");
 
-/* 分析 */
-document.getElementById("analysis").innerHTML=[
-  "四個關注署共 "+focus.length+" 筆（"+byGroup.slice(0,4).map(function(g){return g.short+" "+g.count+" 筆";}).join("、")+"），預算合計 "+fmtBudget(sum(focus))+"，是今天優先檢視的範圍。",
-  "其他單位 "+byGroup[4].count+" 筆中，AI／人工智慧 "+byTier[0].count+" 筆排最前面，其後水土保持 "+byTier[1].count+" 筆、水利工程 "+byTier[2].count+" 筆、環境 "+byTier[3].count+" 筆。",
-  "截標壓力：3 天內 "+deadlineBuckets[0].count+" 筆、4–7 天 "+deadlineBuckets[1].count+" 筆，合計 "+urgentRows.length+" 筆一週內截止；其中更正公告 "+corrected+" 筆，投標前請確認最新版本。",
-  "預算結構以 100–500 萬元級距最多（"+budgetBuckets[1].count+" 筆）；5,000 萬元以上大案 "+budgetBuckets[4].count+" 筆。"
-].map(function(t){return "<li>"+esc(t)+"</li>";}).join("");
 
 /* 篩選與清單 */
 var state={q:"",group:0,tier:"all",way:"all",urgent:false,showOther:false};
